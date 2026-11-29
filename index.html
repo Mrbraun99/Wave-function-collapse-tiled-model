@@ -90,7 +90,7 @@
 
     <template id="plus-tile-template">
         <div class="plus-tile">
-            <i class="fas fa-plus" style="color: #04466D; font-size: 28px;"></i>
+            <i class="fas fa-plus" style="color: var(--ui-color); font-size: 28px;"></i>
         </div>
     </template>
 
@@ -105,13 +105,13 @@
 
     <h1 style="font-size: 60px">Wave function collapse (tiled model)</h1>
 
-    <h1 style="font-size: 35px">About project</h1>
+    <h1 style="font-size: 35px">About the project</h1>
 
     <p>
-        This project explores procedural generation using the Wave Function Collapse algorithm. Once you upload your desired tiles using the <b>Upload tile images</b> button, the program automatically generates their rotated versions, filters out any duplicates, and analyzes their border pixels to detect which tiles can be placed next to each other. Although the program tries to generate these rules automatically, you have the option to manually adjust them using the built-in editor, which will be discussed in the Editor section below. To help you get started quickly, I've prepared a demo tileset that you can load by clicking the button below. The tiles used in this demo are from <a href="https://www.youtube.com/watch?v=rI_y2GAlQFM" target="_blank" style="color: #04466D; text-decoration: underline;">The Coding Train</a>, where you can also find an excellent video explaining the algorithm in detail.
+        This project explores procedural generation using the Wave Function Collapse algorithm. Once you upload your desired tiles using the <b>Upload tile images</b> button, the program automatically generates their rotated versions, filters out any duplicates, and analyzes their border pixels to detect which tiles can be placed next to each other. Although the program tries to generate these rules automatically, you have the option to manually adjust them using the built-in editor, which will be discussed in the Editor section below. To help you get started quickly, I've prepared a demo tileset that you can load by clicking the button below. The tiles used in this demo are from <a href="https://www.youtube.com/watch?v=rI_y2GAlQFM" target="_blank" style="color: var(--ui-color); text-decoration: underline;">The Coding Train</a>, where you can also find an excellent video explaining the algorithm in detail.
     </p>
 
-    <button id="load-demo-button" class="button" style="font-size: 16px; margin-bottom: 20px;"> Load demo </button>
+    <button id="load-demo-button" class="button" style="margin-bottom: 20px;"> Load demo </button>
 
     <p>
         Once you’ve loaded the demo, click the <b>Generate</b> button that appears to start the procedural generation. The project features a dynamic, chunk-based generation system, resulting in a virtually infinite world. You can freely explore the map by holding down the right mouse button to pan around the canvas.

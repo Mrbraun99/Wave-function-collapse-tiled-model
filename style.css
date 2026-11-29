@@ -1,4 +1,5 @@
 :root {
+    --ui-color: #143252;
     --grid-size: 3;
     --tile-size: 50px;
     --gap: 10px;
@@ -7,6 +8,7 @@
 
 canvas {
     display: block;
+    border-radius: 12px;
 }
 
 * {
@@ -19,16 +21,18 @@ html {
 }
 
 .button {
-    border: 2px solid #04466D;
+    font-family: Arial, sans-serif;
+    border: 2px solid var(--ui-color);
     background-color: lightgray;
     padding: 10px 20px;
     cursor: pointer;
-    color: #04466D;
+    color: var(--ui-color);
     border-radius: 5px;
+    font-size: 16px;
 }
 
 .button:hover {
-    background-color: #04466D;
+    background-color: var(--ui-color);
     color: white;
     cursor: pointer;
 }
@@ -70,7 +74,7 @@ p {
     grid-template-rows: repeat(var(--grid-size), calc(var(--tile-size)));
     gap: var(--gap);
     background-color: #BBBBBB;
-    border: 2px solid #04466D;
+    border: 2px solid var(--ui-color);
     border-radius: 8px;
     padding: var(--border);
 }
@@ -114,7 +118,7 @@ p {
     justify-content: center;
     align-items: center;
     font-size: 28px;
-    border: 2px dashed #04466D;
+    border: 2px dashed var(--ui-color);
 }
 
 .plus-tile:hover {
@@ -141,7 +145,7 @@ p {
     max-width: 80%;
     display: flex;
     flex-direction: column;
-    border: 2px solid #04466D;
+    border: 2px solid var(--ui-color);
     border-radius: 4px;
 }
 
