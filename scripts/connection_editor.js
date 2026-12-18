@@ -1,8 +1,13 @@
 class ConnectionEditor {
     static display() {
+        function updateGenerateButton() {
+            document.getElementById("generate-btn").disabled = !tiles.some((tile, index) => tile != null && !connections[index].disabled);
+        }
+
         document.getElementById('available-tile-container').innerHTML = "";
         document.getElementById("connection-editor-container").style.display = "block";
         document.querySelector("#canvas-parent canvas")?.remove();
+        updateGenerateButton();
 
         for (let i = 0; i < tiles.length; i++) {
             if (tiles[i] == null) continue;
@@ -50,6 +55,7 @@ class ConnectionEditor {
                                 connections[i].neighbours[dir] = connections[i].neighbours[dir].filter(n => n.tile_index != neighbour.tile_index);
                                 connections[neighbour.tile_index].neighbours[opposite_dir[dir]] = connections[neighbour.tile_index].neighbours[opposite_dir[dir]].filter(n => n.tile_index != i);
 
+                                updateGenerateButton();
                                 available_tile.click();
                                 return;
                             }
@@ -58,6 +64,7 @@ class ConnectionEditor {
                             neighbour_tile.querySelector(".delete-overlay").classList.toggle('active', neighbour.disabled);
 
                             connections[neighbour.tile_index].neighbours[opposite_dir[dir]].find(n => n.tile_index == i).disabled = neighbour.disabled;
+                            updateGenerateButton();
                         });
                     }
 
@@ -70,6 +77,7 @@ class ConnectionEditor {
                         const tile_indexes = (new Set(FnLib.Array1D.create(tiles.length, i => i).filter(index => !connections[index].disabled))).difference(new Set(connections[i].neighbours[dir].map(neighbour => neighbour.tile_index)));
                         const modal_tile_container = document.getElementById("modal-tile-container");
                         modal_tile_container.innerHTML = "";
+                        document.getElementById("modal-add-button").disabled = true;
 
                         for (const tile_index of tile_indexes) {
                             const modal_tile = document.getElementById("modal-tile-template").content.cloneNode(true).querySelector(".modal-tile");
@@ -81,6 +89,7 @@ class ConnectionEditor {
                             modal_tile.addEventListener('click', () => {
                                 modal_tile.classList.toggle('selected');
                                 modal_tile.querySelector(".confirm-overlay").classList.toggle('active', modal_tile.classList.contains("selected"));
+                                document.getElementById("modal-add-button").disabled = document.querySelectorAll(".modal-tile.selected").length == 0;
                             });
                         }
 
@@ -94,6 +103,7 @@ class ConnectionEditor {
                                 connections[tile_index].neighbours[opposite_dir[dir]].push({ "tile_index": i, "disabled": false });
                             }
 
+                            updateGenerateButton();
                             available_tile.click();
                         };
 
@@ -119,6 +129,8 @@ class ConnectionEditor {
             for (const element of document.querySelectorAll(`.neighbour-tile[data-tile_index="${index}"]`)) {
                 element.style.display = connections[index].disabled ? "none" : "block";
             }
+
+            updateGenerateButton();
         };
     }
 

@@ -40,7 +40,8 @@ function setup() {
         is_worker_busy = false;
     }
 
-    document.getElementById("load-demo-button").addEventListener("click", async function () {
+    document.getElementById("load-demo-button").addEventListener("click", function () {
+        this.disabled = true;
         tiles = [];
         drawing = false;
         connections = [];
@@ -48,6 +49,9 @@ function setup() {
         loadJSON("assets/demo.json", async (data) => {
             await ConnectionEditor.import(data);
             ConnectionEditor.display();
+            this.disabled = false;
+        }, () => {
+            this.disabled = false;
         });
     });
 
@@ -147,9 +151,11 @@ function setup() {
         ConnectionEditor.display();
     });
 
-    document.getElementById('generate-btn').addEventListener('click', () => {
+    document.getElementById('generate-btn').addEventListener('click', function () {
+        this.disabled = true;
         chunks = {};
         document.getElementById("connection-editor").style.display = "none";
+        document.querySelector("#canvas-parent canvas")?.remove();
 
         const canvas = createCanvas(TILE_SIZE * GRID_SIZE.x, TILE_SIZE * GRID_SIZE.y).parent("#canvas-parent");
         canvas.elt.style.visibility = "visible";

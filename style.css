@@ -31,10 +31,14 @@ html {
     font-size: 16px;
 }
 
-.button:hover {
+.button:hover:not(:disabled) {
     background-color: var(--ui-color);
     color: white;
-    cursor: pointer;
+}
+
+.button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
 }
 
 p {
